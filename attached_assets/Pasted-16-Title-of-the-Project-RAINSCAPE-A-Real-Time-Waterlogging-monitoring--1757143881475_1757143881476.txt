@@ -1,0 +1,145 @@
+16. Title of the Project 				: RAINSCAPE: A Real-Time     
+							  Waterlogging monitoring 
+							  and Routing Platform
+17. Area 						: Computer Science , Data Science and  
+							  Information Technology 
+
+18. Relevance to the area of the contest 		: RainScape is powered by advanced technology and real intelligence, making safety during rain and waterlogging both simple and smart for everyone. At its core, RainScape builds smart digital systems, weaving together well-designed algorithms, sturdy architecture, and an easy-to-use interface.The platform thrives on real and dynamic data—constantly learning from maps, weather updates, and reports shared by the community to predict risks, visualize waterlogged areas, and suggest the safest routes. Practical by design, RainScape leverages cloud for reliability, supports multiple languages for accessibility, offers offline functionality for resilience, and scales effortlessly to serve entire cities. By uniting these strengths, RainScape becomes far more than just another app—it’s a complete, people-friendly solution, turning the best of computing and data technology into everyday protection and peace of mind when it rains.
+
+19. Type of Project 					: Experimental
+
+20. Objective of your project 				:The objective of this project is to develop        RainScape, a real-time platform for monitoring and reporting waterlogging on roads in Indian cities during the monsoon season. The system will gather information from multiple data sources, including user submissions, weather services, and geographical inputs, and present this information on a live city map. Each road segment will be clearly classified as safe (no waterlogging), moderately affected (passable with caution), or severely affected (to be avoided), enabling commuters to make informed travel decisions. The platform will also support simple, natural queries, (such as asking for the potential water logs route to a specific destination). By providing accurate and timely information on road conditions, the project aims to improve commuter safety, reduce travel delays, and establish a solution that can later be expanded to other cities facing similar challenges. 
+
+21. Brief description   					:  RainScape is an innovative, community-driven digital platform built to tackle the recurring and disruptive challenge of waterlogging in cities like Gurgaon, especially during the monsoon season. Every year, even moderate rainfall overwhelms city streets, causing massive traffic jams, damaged vehicles, delays for commuters, health hazards, and complications for emergency services. Unlike conventional navigation apps like Google Maps, which only display traffic density but don’t warn about waterlogged or flooded routes, RainScape fills this crucial information gap with real-time, crowdsourced data on road conditions.
+Empowering everyday citizens, RainScape enables users to instantly report waterlogged locations through a simple interface—each submission is automatically geo-tagged and timestamped, then subjected to reliability checks via cross-verification with reports from other users and backend validation algorithms. The resulting, high-confidence data set appears on an interactive city map using an intuitive heatmap visualization: green for safe roads, yellow/orange for moderately affected areas (passable with caution), and red for severely flooded routes that should be avoided( based on vehicle height). This real-time mapping allows commuters to confidently select the safest path to their destination, minimizing risk and unnecessary delays whether traveling to work or navigating in an emergency.
+Beyond serving daily travel needs, RainScape is an invaluable tool for civic agencies and emergency response teams. The rich, aggregated data empowers municipal authorities such as the Municipal Corporation of Gurgaon (MCG) to pinpoint persistent waterlogging hotspots, prioritize infrastructure improvements, and streamline emergency planning. Ambulances and fire brigades benefit from up-to-date guidance on accessible routes during crisis situations, potentially saving lives and property.
+RainScape’s technical foundation is both robust and adaptable. Leveraging open-source technologies like Spring Boot for the backend, React for the frontend, PostgreSQL with PostGIS for geospatial data, and OpenStreetMap APIs for mapping, the platform is designed to be both cost-effective and highly scalable. Progressive Web App (PWA) capabilities support offline reporting and automatic data synchronization. This makes RainScape accessible even in the most challenging weather conditions.
+By integrating user input, weather API data and GIS data, RainScape develops a robust database that the backend can process based on a severity scoring algorithm. The algorithm uses weighted averages to reliably measure waterlogging intensity at various locations, which will then be overlaid on the map, allowing commuters to compare different routes as per waterlogging intensity and choose the path with the least waterlogging, thereby optimizing travel. It will also help provide early warnings about areas at risk of future waterlogging, thus helping commuters take preventive measures against potentially waterlogged routes and timings.
+Ultimately, RainScape aspires to be a scalable blueprint for any city seeking to reduce the human and economic costs of waterlogging, safeguarding commutes and supporting smarter urban planning for years to come.
+
+22. Implementation Plan from (January 2026 to May 15, 2026) :
+Setup and Design - 10 days  
+Core Development - 20 days
+Feature Expansion - 15 days
+Verification & Testing - 15 days
+Pilot Launch & Refinement - 10 days
+
+
+23. Existing Approaches 					: Current ways to track waterlogging exist, but they’re scattered, incomplete, and confusing for everyday users. What’s missing is a unified, practical solution that brings everything together for daily use.
+
+1.Navigation Apps: Provide traffic insights but fail to detect real-time waterlogging and 
+   hazards related to it. 
+Example: Google Maps shows congestion but not submerged streets.
+2.Social Media & Crowdsourcing: Offer localized updates, yet data remains fragmented and 
+    hard to verify.
+Example: Twitter, WhatsApp, and Urban Risk Map posts are useful but unstructured.
+3.Municipal Helplines: Register complaints efficiently but lack real-time guidance for 
+   Commuters.
+Example: Delhi call centers log issues but cannot direct travelers instantly.
+4.IoT & Sensor Systems: Enable live water-level monitoring, yet coverage is limited and 
+   mostly authority-focused.
+Example: Mumbai’s rainwater sensors alert officials, not everyday commuters.
+
+
+5.Remote Sensing & Satellites: Deliver city-scale flood analytics but not granular street-level 
+  insights.
+Example: EO satellite data supports planners, not real-time navigation.
+6.Academic Research: Focused on systemic planning and analytics rather than immediate commuter alerts.
+Example: IIT Bombay and World Bank studies provide strategy insights, not live 
+	updates.
+
+24. What is new in the project                                 :   
+
+
+Launching a real-time, color‑coded map that combines commuter and city reports into verified, location‑based updates for safer, smarter urban navigation.
+
+Combining sensor, camera, weather API, and multiuser inputs into a single system that cross‑verifies data for more accurate, predictive insights than isolated platforms.
+
+Offering a free, open‑source, community‑driven platform with offline access ( PWA ) , multi‑language support, and a modular tech stack, built to be easier to use ,resilient in monsoon conditions, and easily scalable to new cities.
+
+Integrating an AI‑powered chatbot that answers queries, suggests optimal routes, collects waterlogging reports, and guides users through navigation and makes the app more approachable for everyone.
+
+Using Scoring Algorithm and geospatial analysis for accurate identification of affected areas. Combined with computer vision to analyze and verify user imputed data of waterlogging reports.
+
+Delivering an easy‑to‑use map with one‑tap reporting, AI‑verified media, hazard symbols, clearance time predictions, and daily alerts for quick, informed travel decisions.
+RainScape uniquely combines user reports, live weather, and GIS data with a severity scoring algorithm to deliver real-time, route-based waterlogging insights and early warnings for smarter, safer travel decisions.
+
+
+
+25. How is this proposal 
+different from existing approaches 
+based on : 
+Aspect
+Existing Approaches
+RainScape
+Data Source
+IoT-based and flood monitoring prototypes depend on newly installed physical sensors (like water level detectors) 
+across the city. 
+
+
+Uses already available datasets (Weather API, GIS data) and custom sources user inputs.
+
+No new sensors are deployed.
+Infrastructure & Cost
+Requires hardware purchase, installation, calibration, and maintenance, which leads to increased cost and limits scalability.
+Software-based model using open source tech stack (Spring Boot, PostgreSQL, OpenStreetMap) which makes it cost-effective and scalable.
+Performance
+Limited coverage (only where sensors are installed).
+
+Manual helplines and reporting are available but response action is slow.
+City-wide coverage since APIs and GIS cover the entire region. Real-time backend processing automatically classifies routes into safe / moderate / severe categories.
+Usability
+IoT setups are mostly pilot-scale and not accessible to the public. Helplines are non-visual.
+Interactive map interface (color-coded waterlogging status). Accessible via web/mobile, easy for commuters and authorities.
+Affordability
+High deployment and maintenance cost, thus not practical for all Indian cities.
+Low-cost, scalable model, hence can be replicated in any city without hardware setup.
+
+
+26. References (Literature Survey) : Yang, Z., Wang, H., & Chen, B. (2024). Assessment of urban waterlogging-induced road traffic safety risk and identification of its driving factors: A case study of Beijing. Transportation Research Part A: Policy and Practice, 183(C). https://doi.org/10.1016/j.tra.2024.104080
+27. Approach to solving the problem (implementation details) :
+
+      Modelling : The solution will be modelled in 3 stages- data collection, backend  processing, and information presentation.
+                          Data Collection :
+				       a) Using Google Traffic API
+				       b) Government Authorities.
+				       c) Weather API.
+				       d) GIS Data.
+				       e) Web Scraping of Public Domain 
+                  Backend Processing : i) Data cleaning and validation
+				       ii) Data fusion
+				       iii) Classification logic
+				       iv) Storage and retrieval
+				       v) Real-time updates				  	
+      Construction  : The development will be carried out in stages : -
+In the first stage part, the database and the backend APIs will be implemented to store and process incoming data.
+Then ,the frontend interface will be created, allowing users to view waterlogging status on city roads.
+In the third stage, real-time integration will be implemented so that updates from all data sources are reflected immediately on the map.
+
+
+Experiments / programming : At this stage ,data from multiple sources will be combined and adjusted, system features will be added and fine-tuned, and different methods for synchronizing updates will be tested. Exploratory analysis will be conducted to verify accuracy, and the interface will be designed and integrated with a focus on usability.
+
+Testing : The data processing algorithms will be tested using historical waterlogging data and simulated inputs. The frontend map will be tested for correct classification of roads into clear, moderately affected and severely affected categories. Real-time updates will also be tested to ensure that new reports and inputs are reflected promptly on the interface.
+
+
+Results : The expected outcome is an interactive city map where each road in the city is clearly defined by its waterlogging status. Users will be able to discern which routes are clear, which are passable with caution and which should be avoided.
+
+System integration issues : Potential integration issues include ensuring that data from multiple sources is synchronized correctly and displayed consistently on the map. Another challenge is validating incoming reports to avoid inaccurate or outdated information. The system will be tested and updated continuously to handle such issues.
+28. Support infrastructure required : 
+Stable cloud platform for reliable hosting and data access
+Access to government data sources for validation and enrichment
+Integration with city surveillance systems for real-time visual monitoring (optional)
+High-resolution datasets or city drainage maps for enhanced modeling.(optional) 
+
+
+
+29. Likely problems that may  be encountered :           
+Potential lack of cooperation for accessing public data.
+Scalability issues in Larger Datasets..
+Low user participation initially.
+Slow adoption by civic authorities.
+
+30. Reasons why this proposal should be considered for selection :
+As we all are aware, Indian cities have frequently suffered from severe waterlogging after heavy rains, leading to massive disruptions in daily life. RainScape emerges as a much needed, organized system designed to identify and classify the severity of waterlogging in real time. Unlike traditional methods, where the response is often slow and uncoordinated and information is scattered across helplines or social media, RainScape creates a unified and interactive map-based platform that brings timeliness and accuracy to waterlogging reporting.
+With RainScape, commuters are empowered to view real-time updates on flooded routes and make safer, informed decisions before stepping out .Not only does this minimize the risk of getting stranded or causing damage to vehicles, but it also enhances overall road safety during the monsoon season.
+For authorities and city planners, RainScape offers actionable, consolidated insights into the most affected areas, enabling faster resource mobilization and a more targeted emergency response. Over time, the systematic data collected by RainScape can also support long-term urban planning, guiding investments in better drainage systems. Ultimately, RainScape serves as a bridge between citizens’ needs and authorities’ action, reducing disruption, improving urban mobility, and fostering a more resilient city for everyone.
