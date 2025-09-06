@@ -16,7 +16,9 @@ export interface IStorage {
   // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  validateUser(email: string, password: string): Promise<User | undefined>;
   
   // Waterlogging report methods
   getWaterloggingReports(): Promise<WaterloggingReport[]>;
@@ -56,6 +58,15 @@ export class MemStorage implements IStorage {
   }
 
   private async initializeDefaultData() {
+    // Add demo user
+    await this.createUser({
+      username: "demo",
+      email: "demo@rainscape.com",
+      password: "demo123",
+      firstName: "Demo",
+      lastName: "User",
+    });
+
     // Add default emergency contacts
     const emergencyContacts = [
       { name: "Emergency Helpline", phone: "112", category: "emergency", description: "National Emergency Number" },
@@ -143,11 +154,31 @@ export class MemStorage implements IStorage {
     );
   }
 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.email === email,
+    );
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const now = new Date();
+    const user: User = { 
+      ...insertUser, 
+      id,
+      createdAt: now,
+      updatedAt: now,
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async validateUser(email: string, password: string): Promise<User | undefined> {
+    const user = await this.getUserByEmail(email);
+    if (user && user.password === password) {
+      return user;
+    }
+    return undefined;
   }
 
   async getWaterloggingReports(): Promise<WaterloggingReport[]> {
