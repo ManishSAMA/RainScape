@@ -1,13 +1,10 @@
 import { Cloud, Users, TrendingUp, Smartphone, Globe, Phone, MapPin, MessageCircle, AlertTriangle } from "lucide-react";
 import { InteractiveMap } from "@/components/map/interactive-map";
-import { ReportForm } from "@/components/reports/report-form";
-import { RecentReports } from "@/components/reports/recent-reports";
-import { AIChatbot } from "@/components/chat/ai-chatbot";
-import { EmergencyContacts } from "@/components/emergency/emergency-contacts";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 
 export default function Home() {
   const { data: stats } = useQuery({
@@ -20,29 +17,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="bg-card shadow-sm border-b border-border sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-                <Cloud className="text-white text-sm" />
-              </div>
-              <span className="font-bold text-xl text-primary">RainScape</span>
-            </div>
-            <div className="hidden md:flex space-x-8">
-              <a href="#map" className="text-muted-foreground hover:text-primary transition-colors">Live Map</a>
-              <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">Features</a>
-              <a href="#reports" className="text-muted-foreground hover:text-primary transition-colors">Reports</a>
-              <a href="#emergency" className="text-muted-foreground hover:text-primary transition-colors">Emergency</a>
-            </div>
-            <Button data-testid="button-get-started">
-              Get Started
-            </Button>
-          </div>
-        </div>
-      </nav>
-
       {/* Hero Section */}
       <section className="relative bg-gradient-to-b from-blue-50 to-background py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,14 +29,18 @@ export default function Home() {
               Real-time waterlogging monitoring and routing platform that helps you avoid flooded roads and find safe paths during heavy rains.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" data-testid="button-view-map">
-                <MapPin className="mr-2 h-4 w-4" />
-                View Live Map
-              </Button>
-              <Button size="lg" variant="secondary" data-testid="button-report-waterlogging">
-                <AlertTriangle className="mr-2 h-4 w-4" />
-                Report Waterlogging
-              </Button>
+              <Link href="/demo">
+                <Button size="lg" data-testid="button-view-demo">
+                  <MapPin className="mr-2 h-4 w-4" />
+                  Try Demo
+                </Button>
+              </Link>
+              <Link href="/signup">
+                <Button size="lg" variant="secondary" data-testid="button-sign-up">
+                  <AlertTriangle className="mr-2 h-4 w-4" />
+                  Sign Up Free
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -111,19 +89,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Quick Report Section */}
-      <section className="py-16 bg-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Report Waterlogging</h2>
-            <p className="text-muted-foreground">Help your community by reporting waterlogged areas in real-time</p>
-          </div>
-          <ReportForm />
-        </div>
-      </section>
-
       {/* Features Section */}
-      <section id="features" className="py-16 bg-muted">
+      <section id="features" className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-4">Smart Features</h2>
@@ -223,21 +190,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recent Reports Section */}
-      <section id="reports" className="py-16 bg-background">
-        <RecentReports />
-      </section>
-
-      {/* Emergency Services Section */}
-      <section id="emergency" className="py-16 bg-destructive/5">
-        <EmergencyContacts />
-      </section>
-
-      {/* AI Chatbot Section */}
-      <section className="py-16 bg-background">
-        <AIChatbot />
-      </section>
-
       {/* Call to Action */}
       <section className="py-20 bg-gradient-to-r from-primary to-accent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -248,14 +200,18 @@ export default function Home() {
             Join thousands of commuters who trust RainScape to keep them safe during monsoon season. Download now and never get stuck in waterlogged roads again.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary" data-testid="button-download-app">
-              <Smartphone className="mr-2 h-4 w-4" />
-              Download Mobile App
-            </Button>
-            <Button size="lg" variant="outline" className="bg-white/20 text-white border-white/30 hover:bg-white/30" data-testid="button-web-version">
-              <Globe className="mr-2 h-4 w-4" />
-              Use Web Version
-            </Button>
+            <Link href="/signup">
+              <Button size="lg" variant="secondary" data-testid="button-get-started">
+                <Smartphone className="mr-2 h-4 w-4" />
+                Get Started Free
+              </Button>
+            </Link>
+            <Link href="/demo">
+              <Button size="lg" variant="outline" className="bg-white/20 text-white border-white/30 hover:bg-white/30" data-testid="button-try-demo">
+                <Globe className="mr-2 h-4 w-4" />
+                Try Demo
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -277,10 +233,10 @@ export default function Home() {
             <div>
               <h3 className="font-semibold mb-4">Features</h3>
               <ul className="space-y-2 text-muted-foreground">
-                <li><a href="#map" className="hover:text-background transition-colors">Live Map</a></li>
-                <li><a href="#" className="hover:text-background transition-colors">Report Waterlogging</a></li>
-                <li><a href="#" className="hover:text-background transition-colors">Route Planning</a></li>
-                <li><a href="#" className="hover:text-background transition-colors">Weather Alerts</a></li>
+                <li><Link href="/demo"><a className="hover:text-background transition-colors">Live Map</a></Link></li>
+                <li><Link href="/demo"><a className="hover:text-background transition-colors">Report Waterlogging</a></Link></li>
+                <li><Link href="/demo"><a className="hover:text-background transition-colors">Route Planning</a></Link></li>
+                <li><Link href="/demo"><a className="hover:text-background transition-colors">Weather Alerts</a></Link></li>
               </ul>
             </div>
             
@@ -289,7 +245,7 @@ export default function Home() {
               <ul className="space-y-2 text-muted-foreground">
                 <li><a href="#" className="hover:text-background transition-colors">Help Center</a></li>
                 <li><a href="#" className="hover:text-background transition-colors">Contact Us</a></li>
-                <li><a href="#emergency" className="hover:text-background transition-colors">Emergency Contacts</a></li>
+                <li><Link href="/demo"><a className="hover:text-background transition-colors">Emergency Contacts</a></Link></li>
                 <li><a href="#" className="hover:text-background transition-colors">Community Guidelines</a></li>
               </ul>
             </div>
@@ -315,15 +271,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
-      {/* Floating Action Button */}
-      <Button 
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg hover:shadow-xl animate-bounce" 
-        size="icon"
-        data-testid="button-floating-report"
-      >
-        <AlertTriangle className="h-6 w-6" />
-      </Button>
     </div>
   );
 }
