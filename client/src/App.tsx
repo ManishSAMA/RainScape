@@ -1,107 +1,85 @@
-import { useState, useEffect } from "react";
-import { Switch, Route, useLocation } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Navbar } from "@/components/navigation/navbar";
-import NotFound from "@/pages/not-found";
-import Home from "@/pages/home";
-import Login from "@/pages/login";
-import Signup from "@/pages/signup";
-import Dashboard from "@/pages/dashboard";
-import Reports from "@/pages/reports";
-import Emergency from "@/pages/emergency";
-import Chat from "@/pages/chat";
-import Map from "@/pages/map";
-
-function Router() {
-  const [user, setUser] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [, setLocation] = useLocation();
-
-  // Check for authentication on app load
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (error) {
-        localStorage.removeItem("user");
-      }
-    }
-    setIsLoading(false);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    setUser(null);
-    setLocation("/");
-  };
-
-  const isAuthenticated = !!user;
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center mx-auto mb-4">
-            <div className="w-8 h-8 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-          </div>
-          <p className="text-muted-foreground">Loading RainScape...</p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-h-screen bg-background">
-      <Navbar 
-        isAuthenticated={isAuthenticated} 
-        user={user} 
-        onLogout={handleLogout} 
-      />
-      
-      <Switch>
-        {/* Public routes */}
-        <Route path="/" component={Home} />
-        <Route path="/login" component={Login} />
-        <Route path="/signup" component={Signup} />
-        
-        {/* Protected routes */}
-        <Route path="/dashboard">
-          {isAuthenticated ? <Dashboard /> : <Login />}
-        </Route>
-        <Route path="/reports">
-          {isAuthenticated ? <Reports /> : <Login />}
-        </Route>
-        <Route path="/emergency">
-          {isAuthenticated ? <Emergency /> : <Login />}
-        </Route>
-        <Route path="/chat">
-          {isAuthenticated ? <Chat /> : <Login />}
-        </Route>
-        <Route path="/map">
-          {isAuthenticated ? <Map /> : <Login />}
-        </Route>
-        
-        {/* Demo route - accessible to everyone */}
-        <Route path="/demo" component={Dashboard} />
-        
-        <Route component={NotFound} />
-      </Switch>
-    </div>
-  );
-}
+import { useEffect } from "react";
+import "leaflet/dist/leaflet.css";
+import * as L from "leaflet";
+import "leaflet-routing-machine";
+import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 
 function App() {
+  useEffect(() => {
+    const map = L.map("map").setView([28.463, 77.028], 14); // Center on Gurgaon
+
+    // Add OpenStreetMap tiles
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors",
+    }).addTo(map);
+
+    // Example Gurgaon-only routes
+    const routes = [
+      {
+        waypoints: [
+          L.latLng(28.4652, 77.0220), // Fountain Chowk
+          L.latLng(28.4675, 77.0332), // Civil Lines
+        ],
+        severity: "clear", // green
+      },
+      {
+        waypoints: [
+          L.latLng(28.4675, 77.0332), // Civil Lines
+          L.latLng(28.4712, 77.0265), // Sector 12
+        ],
+        severity: "moderate", // orange
+      },
+      {
+        waypoints: [
+          L.latLng(28.4652, 77.0220), // Fountain Chowk
+          L.latLng(28.4712, 77.0265), // Sector 12
+        ],
+        severity: "waterlogged", // red
+      },
+    ];
+
+    // Define severity colors
+    const severityColors: Record<string, string> = {
+      clear: "green",
+      moderate: "orange",
+      waterlogged: "red",
+    };
+
+    // Add routes
+    routes.forEach((route) => {
+      L.Routing.control({
+        waypoints: route.waypoints,
+        lineOptions: {
+          styles: [
+            { color: severityColors[route.severity], weight: 6, opacity: 0.8 },
+          ],
+        },
+        show: true,
+        addWaypoints: false,
+        draggableWaypoints: false,
+        fitSelectedRoutes: false,
+      }).addTo(map);
+    });
+
+    // Legend
+    const legend = L.control({ position: "bottomleft" });
+    legend.onAdd = function () {
+      const div = L.DomUtil.create("div", "info legend");
+      div.innerHTML = `
+        <h4>Route Status</h4>
+        <i style="background:green; width:20px; height:10px; display:inline-block;"></i> Clear<br/>
+        <i style="background:orange; width:20px; height:10px; display:inline-block;"></i> Moderate<br/>
+        <i style="background:red; width:20px; height:10px; display:inline-block;"></i> Waterlogged
+      `;
+      return div;
+    };
+    legend.addTo(map);
+  }, []);
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <div style={{ height: "100vh", width: "100%" }}>
+      <div id="map" style={{ height: "100%", width: "100%" }}></div>
+    </div>
   );
 }
 
